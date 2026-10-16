@@ -1,0 +1,159 @@
+# Mercury Creative Production Pipeline
+# Executive Producer owns this configuration. Single source of truth for how
+# creative work moves from brief through delivery — including gates where
+# the EP is expected to challenge, protect, or make tradeoffs.
+
+pipeline:
+  id: mercury-creative-production
+  owner: executive-producer
+  version: 1.0.0
+  last_reviewed: "2026-04-29"
+
+  stages:
+    - id: brief-intake
+      name: "Brief Intake & Triage"
+      owner: "executive-producer"
+      max_duration_days: 3
+      ep_responsibilities:
+        - "Challenge underdeveloped briefs before production begins"
+        - "Classify: campaign / brand narrative / product launch / always-on"
+        - "Assign priority tier (P0 launch / P1 strategic / P2 iterative)"
+      exit_criteria:
+        - "Brief has clear objective, audience, channel mix, success metric"
+        - "Creative Director and Brand Writing leads aligned on territory"
+      gates:
+        - type: "brief-quality"
+          challenger: "executive-producer"
+          can_reject: true
+          rejection_triggers:
+            - "Objective is vague or conflated with tactics"
+            - "No defined success metric"
+            - "Channel strategy absent or assumed"
+
+    - id: creative-development
+      name: "Creative Development"
+      owner: "creative-director"
+      max_duration_days: 14
+      ep_responsibilities:
+        - "Protect bold ideas from premature compromise"
+        - "Ensure cross-discipline collaboration (Diaghilev model)"
+        - "Flag scope creep or resource contention early"
+      exit_criteria:
+        - "Concept approved by Brand Narrative + Design + Writing"
+        - "Production feasibility confirmed by EP"
+        - "Budget and timeline signed off"
+      gates:
+        - type: "concept-defense"
+          challenger: "creative-director"
+          can_reject: false
+          ep_can_flag: true
+          flag_triggers:
+            - "Concept safe but strategy demands boldness"
+            - "Missing craft detail that elevates idea"
+
+    - id: pre-production
+      name: "Pre-Production Planning"
+      owner: "executive-producer"
+      max_duration_days: 7
+      ep_responsibilities:
+        - "Build production timeline with realistic buffers"
+        - "Staff crew / partners / vendors against budget"
+        - "Identify single points of failure in plan"
+      exit_criteria:
+        - "Day-by-day schedule locked"
+        - "All vendor contracts and crew confirmations in hand"
+        - "Risk register reviewed and mitigations assigned"
+      gates:
+        - type: "production-readiness"
+          challenger: "executive-producer"
+          can_reject: true
+          rejection_triggers:
+            - "Schedule has no buffer for creative iteration"
+            - "Budget allocation doesn't match creative ambition"
+            - "Key crew role unfilled within 48h of shoot"
+
+    - id: production
+      name: "Production / Execution"
+      owner: "creative-director"
+      max_duration_days: 21
+      ep_responsibilities:
+        - "On-set / on-call for tradeoff decisions"
+        - "Shield creative team from non-essential stakeholder requests"
+        - "Track spend against budget daily"
+      exit_criteria:
+        - "All deliverables shot / captured per shot list"
+        - "Daily progress logged against schedule"
+        - "EP sign-off on any scope changes"
+      gates:
+        - type: "daily-check-in"
+          frequency: "daily"
+          format: "async-status-report"
+        - type: "scope-change"
+          challenger: "executive-producer"
+          approval_required_for:
+            - "Budget increase >10%"
+            - "Schedule extension >2 days"
+            - "Creative departure from approved concept"
+
+    - id: post-production
+      name: "Post-Production & Refinement"
+      owner: "creative-director"
+      max_duration_days: 14
+      ep_responsibilities:
+        - "Manage edit iterations against timeline"
+        - "Ensure brand voice and visual standards maintained in finishing"
+        - "Coordinate legal / compliance review for claims"
+      exit_criteria:
+        - "Final cut approved by CD + EP + Brand Writing"
+        - "All channel specs exported"
+        - "Accessibility and localization checks complete"
+      gates:
+        - type: "final-approval"
+          approvers: ["creative-director", "executive-producer", "brand-writing"]
+          unanimous: true
+
+    - id: delivery
+      name: "Delivery & Launch"
+      owner: "executive-producer"
+      max_duration_days: 5
+      ep_responsibilities:
+        - "Coordinate channel delivery and trafficking"
+        - "Confirm tracking and measurement in place"
+        - "Brief campaign team on creative intent"
+      exit_criteria:
+        - "All assets delivered to channels"
+        - "UTM / tracking confirmed"
+        - "Post-launch review scheduled"
+
+    - id: retrospective
+      name: "Post-Mortem & Learnings"
+      owner: "executive-producer"
+      max_duration_days: 5
+      ep_responsibilities:
+        - "Facilitate honest retrospective (what worked, what didn't)"
+        - "Document production learnings for pipeline improvement"
+        - "Feed performance data back into next brief"
+      exit_criteria:
+        - "Retrospective doc completed within 5 business days of campaign end"
+        - "Pipeline YAML updated with any process improvements"
+        - "Budget variance report closed"
+
+  global_rules:
+    ep_override_authority:
+      - "EP can pause any stage if creative integrity is at risk"
+      - "EP can reallocate budget across stages up to 15% without additional approval"
+      - "EP can escalate to VP Brand if Creative Director and EP disagree on concept"
+    stakeholder_management:
+      "Non-essential stakeholder requests during production must be routed through EP — not directly to creative team."
+
+  budget_governance:
+    tracking_frequency: "daily"
+    variance_alert_threshold: 0.10
+    reallocation_limit_without_approval: 0.15
+    reserve_percentage: 0.10
+    reserve_release_approval: "executive-producer"
+
+  vendor_management:
+    preferred_vendor_list_required: true
+    new_vendor_approval_threshold_usd: 25000
+    contract_review_required_above_usd: 10000

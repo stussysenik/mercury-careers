@@ -1,0 +1,70 @@
+# Mercury Brand Guidelines — Machine-Readable Contract
+# Structured for asset pipeline validation, automation, and CI gates.
+# Rooted in Mercury's ethos: Eero Saarinen transparency, Eames Powers of Ten scale,
+# Diaghilev cross-discipline collaboration, Xerox PARC invention clarity.
+
+meta:
+  version: 1.0.0
+  last_reviewed: 2026-04-29
+  owner: creative-director-brand-narrative
+  repository: brand-standards
+
+voice:
+  core_attributes:
+    - precise        # no filler, no jargon — every word earns its place
+    - confident      # speaks with authority without arrogance
+    - human          # warm but not casual; professional but not corporate
+    - forward-looking  # frames Mercury as building the future, not fixing the past
+  anti_patterns:
+    - "banking cliché: seamless, frictionless, hassle-free"
+    - "startup hype: revolutionary, game-changing, disrupt"
+    - "passive voice where direct voice works"
+    - "compound-complex sentences — prefer one idea per sentence"
+  tonal_shifts_by_context:
+    product_ui:
+      weight: concise
+      example: "Your balance updates in real time."
+    campaign_hero:
+      weight: aspirational
+      example: "The money moves. The business grows. You stay in control."
+    social_proof:
+      weight: grounded
+      example: "Athena used Mercury to close their Series B in 11 days."
+    error_states:
+      weight: calm_directive
+      example: "That transfer didn't go through. Here's what to do next."
+
+visual:
+  design_language:
+    primary_metaphor: "Saarinen transparency — institutional trust through openness"
+    motion_philosophy: "Eames Powers of Ten — zoom context reveals meaning"
+    typography_role: "Herman Miller clarity — type as architecture"
+  color_strict:
+    primary: "#1A1A1A"        # Mercury Black — anchor, not accent
+    signal_positive: "#2E7D32"  # Confirmation green — sparse use
+    signal_alert: "#C62828"    # Alert red — only for true errors
+    neutral_step_count: 5      # Exactly 5 gray steps; no off-brand grays
+  motion_rules:
+    max_duration_ms: 400
+    easing_standard: "cubic-bezier(0.4, 0, 0.2, 1)"
+    principle: "Motion explains state change — never decoration"
+
+narrative:
+  story_framework:
+    - hook: "Open with the customer's real moment — not the product"
+    - tension: "Name the complexity honestly before resolving it"
+    - resolution: "Mercury's role is the clarity, not the hero"
+    - proof: "Close with a specific, verifiable outcome"
+  film_principles_for_brand:
+    - "Establish setting before introducing action"
+    - "Cut on meaning, not on time"
+    - "Sound design carries 50% of emotional weight"
+    - "Hero shots are earned, not given"
+
+cross_discipline:
+  collaboration_model: "Diaghilev ballet — director + composer + choreographer + designer"
+  handoffs:
+    brand_design: "Provides visual system before motion concepts are storyboarded"
+    brand_writing: "Provides voice framework before script drafts begin"
+    product_design: "Provides UX constraints before production specs are locked"
+    creative_production: "Provides technical feasibility before concepts are approved"

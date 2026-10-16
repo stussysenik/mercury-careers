@@ -1,0 +1,88 @@
+{
+  "color": {
+    "background": {
+      "primary":    { "value": "#FFFFFF", "type": "color", "description": "Primary surface — clean, transparent, institutional calm" },
+      "secondary":  { "value": "#F7F6F3", "type": "color", "description": "Raised surface — warm off-white, Herman Miller neutral" },
+      "tertiary":   { "value": "#EEEDE8", "type": "color", "description": "Subdivided surface — light separator, table rows" },
+      "inverse":    { "value": "#1A1A1A", "type": "color", "description": "Dark surface — cards on dark, emphasis regions" }
+    },
+    "text": {
+      "primary":    { "value": "#1A1A1A", "type": "color", "description": "Body text — near-black, high legibility" },
+      "secondary":  { "value": "#6B6A66", "type": "color", "description": "Supporting text — muted, secondary hierarchy" },
+      "tertiary":   { "value": "#9B9A96", "type": "color", "description": "Placeholder / disabled — lowest emphasis" },
+      "inverse":    { "value": "#FFFFFF", "type": "color", "description": "Text on dark surfaces" },
+      "accent":     { "value": "#C84A21", "type": "color", "description": "Interactive / CTA — Mercury signature warm red-orange" },
+      "critical":   { "value": "#B03A2E", "type": "color", "description": "Destructive actions, over-limit warnings" },
+      "positive":   { "value": "#2D6A4F", "type": "color", "description": "Positive states, credit available" },
+      "caution":    { "value": "#B8860B", "type": "color", "description": "Approaching limit, attention needed" }
+    },
+    "border": {
+      "subtle":     { "value": "#E0DFDA", "type": "color", "description": "Default border, dividers, card edges" },
+      "strong":     { value: "#C8C7C2", "type": "color", "description": "Focused input, elevated card border" },
+      "accent":     { "value": "#C84A21", "type": "color", "description": "Active control border, selected tab" }
+    },
+    "card": {
+      "physical":   { "value": "#2C3E50", "type": "color", "description": "Physical card illustration base — slate navy" },
+      "virtual":    { "value": "#E8D5B7", "type": "color", "description": "Virtual card illustration base — warm ivory" },
+      "metal":      { "value": "#C0C0C0", "type": "color", "description": "Metal/tier accent — silver" }
+    }
+  },
+  "spacing": {
+    "scale": [0, 4, 8, 12, 16, 24, 32, 48, 64, 96],
+    "layout": {
+      "page_margin":    { "value": "24px",  "description": "Mobile page margin" },
+      "section_gap":    { "value": "32px",  "description": "Between card detail sections" },
+      "stack_gap":      { "value": "16px",  "description": "Between stacked controls" },
+      "inline_gap":     { "value": "8px",   "description": "Between inline elements" }
+    }
+  },
+  "typography": {
+    "family": {
+      "display":  { "value": "'Mercury Display', 'Georgia', serif", "description": "Editorial display — brand moments, large numbers" },
+      "body":     { "value": "'Inter', -apple-system, sans-serif", "description": "UI body — functional, high legibility at small sizes" },
+      "mono":     { "value": "'SF Mono', 'Fira Code', monospace", "description": "Numbers, amounts, card digits — tabular alignment" }
+    },
+    "size": {
+      "display":  { "value": "48px", "description": "Hero stat, large balance display" },
+      "title":    { "value": "24px", "description": "Page / card title" },
+      "subtitle": { "value": "18px", "description": "Section heading" },
+      "body":     { "value": "14px", "description": "Default UI text" },
+      "caption":  { "value": "12px", "description": "Helper text, timestamps, metadata" },
+      "mono":     { "value": "16px", "description": "Tabular amounts — slightly larger for scanability" }
+    },
+    "weight": {
+      "regular":  400,
+      "medium":   500,
+      "semibold": 600,
+      "bold":     700
+    }
+  },
+  "radius": {
+    "card":    { "value": "12px", "description": "Card container, modal dialog" },
+    "control": { "value": "8px",  "description": "Button, input, select" },
+    "chip":    { "value": "16px", "description": "Pill, tag, badge" }
+  },
+  "elevation": {
+    "flat":    { "value": "none",                              "description": "Inline elements, default" },
+    "raised":  { "value": "0 1px 3px rgba(26,26,26,0.08)",    "description": "Card hover, sticky header" },
+    "overlay": { "value": "0 8px 24px rgba(26,26,26,0.12)",  "description": "Modal, popover, dropdown" }
+  },
+  "motion": {
+    "duration": {
+      "fast":    { "value": "100ms", "description": "Micro-interactions: toggle, checkbox" },
+      "normal":  { "value": "200ms", "description": "Default: expand, collapse, tab switch" },
+      "slow":    { "value": "350ms", "description": "Page transitions, sheet open" }
+    },
+    "easing": {
+      "default":  { "value": "cubic-bezier(0.4, 0, 0.2, 1)", "description": "Standard ease — most transitions" },
+      "enter":    { "value": "cubic-bezier(0, 0, 0.2, 1)",   "description": "Elements entering the viewport" },
+      "exit":     { "value": "cubic-bezier(0.4, 0, 1, 1)",   "description": "Elements leaving the viewport" }
+    }
+  },
+  "breakpoint": {
+    "mobile":  { "value": "375px",  "description": "iPhone SE baseline" },
+    "tablet":  { "value": "768px",  "description": "iPad portrait" },
+    "desktop": { "value": "1024px", "description": "iPad landscape / small laptop" },
+    "wide":    { "value": "1440px", "description": "Large display" }
+  }
+}
